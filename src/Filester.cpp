@@ -34,8 +34,8 @@ void Filester::setSaveFileName(QString name) {
 }
 
 QString Filester::getStdDataPath() {
-    qDebug() << "getStdDataLocation()" << QStandardPaths::writableLocation(QStandardPaths::DataLocation);
-    return QStandardPaths::writableLocation(QStandardPaths::DataLocation)+"/";
+    qDebug() << "getStdDataLocation()" << QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+    return QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)+"/";
 }
 
 QString Filester::getStdHomePath() {
@@ -149,7 +149,7 @@ void Filester::readAllDatabase() {
                 writeStream << rec.fieldName(c);
                 if (c<maxCol-1) { writeStream << "," ; }
             }
-            writeStream << endl;
+            writeStream << "\n";
             // Next rows will contain each a database row as CSV
             while(query.next()){
                 for(int col=0;col<maxCol;col++) {
@@ -157,13 +157,14 @@ void Filester::readAllDatabase() {
                     writeStream << s;
                     if (col<maxCol-1) { writeStream << "," ; }
                 }
-                writeStream << endl;
+                writeStream << "\n";
             }
         }
         else
         {
             qDebug() << "Filester: Last SQL error:" << qPrintable(query.lastError().text());
         }
+        writeStream.flush();
         this->m_file.flush();
         this->m_file.close();
     }
